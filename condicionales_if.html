@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Condicionales - ejemplos</title>
+  <style>
+    body{font-family: Arial, Helvetica, sans-serif; background:#0f1720; color:#e6eef8; padding:20px}
+    .card{background:#0b1220; border-radius:8px; padding:16px; margin:12px 0; box-shadow:0 6px 18px rgba(0,0,0,0.6)}
+    h1,h2{color:#f1f5f9}
+    button{padding:8px 12px; margin:6px; border-radius:6px; border:0; cursor:pointer}
+    .out{background:#01030a; color:#bcd; padding:10px; border-radius:6px; margin-top:8px; min-height:22px}
+    nav a{color:#9ae6b4; margin-right:10px; text-decoration:none}
+    .small{font-size:0.9em; color:#9fb0c8}
+  </style>
+</head>
+<body>
+  <nav class="small"><a href="index.html">Inicio</a></nav>
+  <h1>Condicionales - ejemplos</h1>
+  
+<div class="card">
+  <h2>Condicionales (if / if else / switch / ternario)</h2>
+  <div>
+    <button onclick="c_if1()">if 1: mayor que 10</button>
+    <button onclick="c_if2()">if 2: mayor de 18</button>
+    <button onclick="c_if3()">if 3: aprobado >50</button>
+    <button onclick="c_ifelse1()">if else 1: temperatura</button>
+    <button onclick="c_switch1()">switch 1: día 1-7</button>
+    <button onclick="c_tern1()">ternario 1: edad</button>
+    <div id="outC" class="out"></div>
+  </div>
+</div>
+
+<script>
+
+function coutC(t){ document.getElementById('outC').textContent = t; console.log(t); }
+function c_if1(){ let n=Number(prompt('Número:')||0); if(n>10) coutC('Mayor que 10'); else coutC('No es mayor que 10'); }
+function c_if2(){ let edad=Number(prompt('Edad:')||0); if(edad>18) coutC('Eres mayor de 18'); else coutC('No eres mayor de 18'); }
+function c_if3(){ let cal=Number(prompt('Calificación 0-100:')||0); if(cal>50) coutC('Aprobado'); else coutC('No aprobado'); }
+function c_ifelse1(){ let t=Number(prompt('Temperatura (°C):')||0); if(t<20) coutC('Hace frío'); else coutC('Hace calor'); }
+function c_switch1(){ let d=Number(prompt('1-7:')||1); switch(d){ case 1: coutC('Lunes'); break; case 2: coutC('Martes'); break; case 3: coutC('Miércoles'); break; case 4: coutC('Jueves'); break; case 5: coutC('Viernes'); break; case 6: coutC('Sábado'); break; case 7: coutC('Domingo'); break; default: coutC('Fuera de rango'); } }
+function c_tern1(){ let edad=Number(prompt('Edad:')||0); coutC(edad>=18? 'Mayor de edad':'Menor de edad'); }
+
+</script>
+</body>
+</html>
